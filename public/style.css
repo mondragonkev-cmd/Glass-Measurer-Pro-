@@ -1,0 +1,467 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue: #1a73e8;
+  --blue-dark: #1557b0;
+  --blue-light: #e8f0fe;
+  --green: #34a853;
+  --red: #ea4335;
+  --gray-50: #f8f9fa;
+  --gray-100: #f1f3f4;
+  --gray-200: #e8eaed;
+  --gray-400: #9aa0a6;
+  --gray-600: #5f6368;
+  --gray-800: #3c4043;
+  --gray-900: #202124;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.10);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-900);
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.app-header {
+  background: var(--blue);
+  color: white;
+  padding: 16px 16px calc(16px + env(safe-area-inset-top, 0px));
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.header-icon { font-size: 32px; line-height: 1; }
+
+.app-header h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.app-header p {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* ── Main Layout ──────────────────────────────────────────── */
+main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Card ─────────────────────────────────────────────────── */
+.card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  box-shadow: var(--shadow);
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--gray-800);
+  margin-bottom: 16px;
+}
+
+/* ── Form Groups ──────────────────────────────────────────── */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group > label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-800);
+  margin-bottom: 8px;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--gray-400);
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 16px;
+  color: var(--gray-900);
+  background: white;
+  transition: border-color .15s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.12);
+}
+
+textarea { resize: vertical; }
+
+/* hide number spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+input[type="number"] { -moz-appearance: textfield; }
+
+/* ── Config Grid ──────────────────────────────────────────── */
+.config-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.config-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--gray-600);
+  font-weight: 500;
+  transition: all .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.config-btn:active { transform: scale(0.96); }
+
+.config-btn.active {
+  border-color: var(--blue);
+  background: var(--blue-light);
+  color: var(--blue);
+}
+
+.config-icon { font-size: 22px; line-height: 1; }
+
+/* ── Dimensions ───────────────────────────────────────────── */
+.dimension-inputs {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.dim-separator {
+  font-size: 22px;
+  color: var(--gray-400);
+  padding-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.dim-field { flex: 1; }
+
+.sub-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--gray-600);
+  margin-bottom: 6px;
+}
+
+.dim-row {
+  display: flex;
+  gap: 6px;
+}
+
+.dim-part {
+  flex: 1;
+  position: relative;
+}
+
+.dim-part input {
+  padding-right: 28px;
+  text-align: center;
+}
+
+.dim-unit {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--gray-400);
+  pointer-events: none;
+}
+
+/* ── Thickness Grid ───────────────────────────────────────── */
+.thickness-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.thickness-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 12px 6px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  transition: all .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.thickness-btn:active { transform: scale(0.96); }
+
+.thickness-btn.active {
+  border-color: var(--blue);
+  background: var(--blue-light);
+}
+
+.thickness-size {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gray-900);
+}
+
+.thickness-btn.active .thickness-size { color: var(--blue); }
+
+.thickness-desc {
+  font-size: 10px;
+  color: var(--gray-400);
+  text-align: center;
+}
+
+/* ── Live Preview Box ─────────────────────────────────────── */
+.preview-box {
+  background: var(--gray-50);
+  border: 1.5px solid var(--gray-200);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--gray-600);
+}
+
+.preview-row span:last-child {
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.price-row {
+  padding-top: 8px;
+  border-top: 1px solid var(--gray-200);
+}
+
+.price-row span:first-child { font-weight: 600; color: var(--gray-800); }
+
+.price-row span:last-child {
+  font-size: 18px;
+  color: var(--green);
+}
+
+/* ── Error ────────────────────────────────────────────────── */
+.form-error {
+  font-size: 13px;
+  color: var(--red);
+  margin-bottom: 8px;
+  min-height: 16px;
+}
+
+/* ── Primary Button ───────────────────────────────────────── */
+.btn-primary {
+  width: 100%;
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary:hover { background: var(--blue-dark); }
+.btn-primary:active { transform: scale(0.98); }
+
+/* ── Quotes List ──────────────────────────────────────────── */
+.quotes-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.quotes-header .section-title { margin-bottom: 0; }
+
+.quote-count {
+  background: var(--blue);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 99px;
+  min-width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--gray-400);
+  font-size: 14px;
+  padding: 24px 0;
+}
+
+/* ── Quote Card ───────────────────────────────────────────── */
+.quote-card {
+  border: 1.5px solid var(--gray-200);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.quote-card:last-child { margin-bottom: 0; }
+
+.quote-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.quote-customer {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.quote-date {
+  font-size: 11px;
+  color: var(--gray-400);
+}
+
+.quote-config-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--blue);
+  background: var(--blue-light);
+  border-radius: 99px;
+  padding: 2px 8px;
+  margin-bottom: 8px;
+}
+
+.quote-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.quote-detail {
+  background: var(--gray-50);
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.quote-detail-label {
+  font-size: 10px;
+  color: var(--gray-400);
+  margin-bottom: 2px;
+}
+
+.quote-detail-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.quote-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quote-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.quote-notes {
+  font-size: 12px;
+  color: var(--gray-600);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.btn-delete {
+  background: none;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: var(--red);
+  cursor: pointer;
+  transition: all .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-delete:hover {
+  background: #fce8e6;
+  border-color: var(--red);
+}
+
+/* ── Tablet / Desktop ─────────────────────────────────────── */
+@media (min-width: 480px) {
+  .config-grid { grid-template-columns: repeat(5, 1fr); }
+  main { padding: 20px; }
+}
+
+@media (min-width: 600px) {
+  .app-header { padding: 20px 24px; }
+  .card { padding: 24px; }
+}

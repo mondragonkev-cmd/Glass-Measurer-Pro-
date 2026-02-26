@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Glass Measurer Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <span class="header-icon">🪟</span>
+      <div>
+        <h1>Glass Measurer Pro</h1>
+        <p>Shower Door Estimator</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- MEASUREMENT FORM -->
+    <section class="card" id="form-section">
+      <h2 class="section-title">New Measurement</h2>
+
+      <!-- Customer Name -->
+      <div class="form-group">
+        <label for="customer-name">Customer Name <span class="optional">(optional)</span></label>
+        <input type="text" id="customer-name" placeholder="e.g. John Smith" autocomplete="name" />
+      </div>
+
+      <!-- Door Configuration -->
+      <div class="form-group">
+        <label>Door Configuration</label>
+        <div class="config-grid" id="config-grid">
+          <button class="config-btn active" data-value="single-panel">
+            <span class="config-icon">▭</span>
+            <span>Single Panel</span>
+          </button>
+          <button class="config-btn" data-value="hinged-door">
+            <span class="config-icon">🚪</span>
+            <span>Hinged Door</span>
+          </button>
+          <button class="config-btn" data-value="sliding-door">
+            <span class="config-icon">⇔</span>
+            <span>Sliding Door</span>
+          </button>
+          <button class="config-btn" data-value="corner-enclosure">
+            <span class="config-icon">⬜</span>
+            <span>Corner Enclosure</span>
+          </button>
+          <button class="config-btn" data-value="neo-angle">
+            <span class="config-icon">⬠</span>
+            <span>Neo-Angle</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dimensions -->
+      <div class="form-group">
+        <label>Dimensions</label>
+        <div class="dimension-inputs">
+          <div class="dim-field">
+            <label for="width-ft" class="sub-label">Width</label>
+            <div class="dim-row">
+              <div class="dim-part">
+                <input type="number" id="width-ft" min="0" max="20" placeholder="0" inputmode="numeric" />
+                <span class="dim-unit">ft</span>
+              </div>
+              <div class="dim-part">
+                <input type="number" id="width-in" min="0" max="11" placeholder="0" inputmode="numeric" />
+                <span class="dim-unit">in</span>
+              </div>
+            </div>
+          </div>
+          <div class="dim-separator">×</div>
+          <div class="dim-field">
+            <label for="height-ft" class="sub-label">Height</label>
+            <div class="dim-row">
+              <div class="dim-part">
+                <input type="number" id="height-ft" min="0" max="20" placeholder="0" inputmode="numeric" />
+                <span class="dim-unit">ft</span>
+              </div>
+              <div class="dim-part">
+                <input type="number" id="height-in" min="0" max="11" placeholder="0" inputmode="numeric" />
+                <span class="dim-unit">in</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glass Thickness -->
+      <div class="form-group">
+        <label>Glass Thickness</label>
+        <div class="thickness-grid" id="thickness-grid">
+          <button class="thickness-btn" data-value='1/4"'>
+            <span class="thickness-size">1/4"</span>
+            <span class="thickness-desc">6mm · Light</span>
+          </button>
+          <button class="thickness-btn active" data-value='3/8"'>
+            <span class="thickness-size">3/8"</span>
+            <span class="thickness-desc">10mm · Standard</span>
+          </button>
+          <button class="thickness-btn" data-value='1/2"'>
+            <span class="thickness-size">1/2"</span>
+            <span class="thickness-desc">12mm · Premium</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="form-group">
+        <label for="notes">Notes <span class="optional">(optional)</span></label>
+        <textarea id="notes" rows="2" placeholder="Hardware finish, special requests..."></textarea>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="preview-box" id="preview-box">
+        <div class="preview-row">
+          <span>Area</span>
+          <span id="preview-area">—</span>
+        </div>
+        <div class="preview-row">
+          <span>Est. Weight</span>
+          <span id="preview-weight">—</span>
+        </div>
+        <div class="preview-row price-row">
+          <span>Est. Price</span>
+          <span id="preview-price">—</span>
+        </div>
+      </div>
+
+      <div class="form-error" id="form-error"></div>
+
+      <button class="btn-primary" id="save-btn">Save Quote</button>
+    </section>
+
+    <!-- SAVED QUOTES -->
+    <section class="card" id="quotes-section">
+      <div class="quotes-header">
+        <h2 class="section-title">Saved Quotes</h2>
+        <span class="quote-count" id="quote-count">0</span>
+      </div>
+      <div id="quotes-list">
+        <p class="empty-state">No quotes saved yet. Create your first measurement above.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+node_modules/
+db/quotes.db
+*.log
+.env
