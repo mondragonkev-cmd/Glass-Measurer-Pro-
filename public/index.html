@@ -2,150 +2,200 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <title>Glass Measurer Pro</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-content">
-      <span class="header-icon">🪟</span>
-      <div>
-        <h1>Glass Measurer Pro</h1>
-        <p>Shower Door Estimator</p>
-      </div>
-    </div>
+
+  <!-- ── Navigation Bar ─────────────────────────── -->
+  <header class="nav-bar">
+    <h1 class="nav-title" id="nav-title">Estimates</h1>
   </header>
 
-  <main>
-    <!-- MEASUREMENT FORM -->
-    <section class="card" id="form-section">
-      <h2 class="section-title">New Measurement</h2>
+  <!-- ── ESTIMATES TAB ──────────────────────────── -->
+  <div class="tab-panel active" id="tab-estimates">
+    <div class="scroll-area">
 
-      <!-- Customer Name -->
-      <div class="form-group">
-        <label for="customer-name">Customer Name <span class="optional">(optional)</span></label>
-        <input type="text" id="customer-name" placeholder="e.g. John Smith" autocomplete="name" />
-      </div>
-
-      <!-- Door Configuration -->
-      <div class="form-group">
-        <label>Door Configuration</label>
-        <div class="config-grid" id="config-grid">
-          <button class="config-btn active" data-value="single-panel">
-            <span class="config-icon">▭</span>
-            <span>Single Panel</span>
-          </button>
-          <button class="config-btn" data-value="hinged-door">
-            <span class="config-icon">🚪</span>
-            <span>Hinged Door</span>
-          </button>
-          <button class="config-btn" data-value="sliding-door">
-            <span class="config-icon">⇔</span>
-            <span>Sliding Door</span>
-          </button>
-          <button class="config-btn" data-value="corner-enclosure">
-            <span class="config-icon">⬜</span>
-            <span>Corner Enclosure</span>
-          </button>
-          <button class="config-btn" data-value="neo-angle">
-            <span class="config-icon">⬠</span>
-            <span>Neo-Angle</span>
-          </button>
+      <!-- New Estimate Form -->
+      <div class="section-label">New Estimate</div>
+      <div class="ios-group">
+        <div class="ios-row">
+          <span class="row-label">Customer</span>
+          <input class="row-input" type="text" id="customer-name"
+                 placeholder="Name (optional)" autocomplete="name" />
         </div>
       </div>
 
-      <!-- Dimensions -->
-      <div class="form-group">
-        <label>Dimensions</label>
-        <div class="dimension-inputs">
-          <div class="dim-field">
-            <label for="width-ft" class="sub-label">Width</label>
-            <div class="dim-row">
-              <div class="dim-part">
-                <input type="number" id="width-ft" min="0" max="20" placeholder="0" inputmode="numeric" />
-                <span class="dim-unit">ft</span>
-              </div>
-              <div class="dim-part">
-                <input type="number" id="width-in" min="0" max="11" placeholder="0" inputmode="numeric" />
-                <span class="dim-unit">in</span>
-              </div>
+      <div class="section-label">Door Type</div>
+      <div class="config-grid" id="config-grid">
+        <button class="config-chip active" data-value="single-panel">
+          <span class="chip-icon">▭</span>
+          <span class="chip-label">Single<br>Panel</span>
+        </button>
+        <button class="config-chip" data-value="hinged-door">
+          <span class="chip-icon">🚪</span>
+          <span class="chip-label">Hinged<br>Door</span>
+        </button>
+        <button class="config-chip" data-value="sliding-door">
+          <span class="chip-icon">⇔</span>
+          <span class="chip-label">Sliding<br>Door</span>
+        </button>
+        <button class="config-chip" data-value="corner-enclosure">
+          <span class="chip-icon">⬜</span>
+          <span class="chip-label">Corner<br>Enclosure</span>
+        </button>
+        <button class="config-chip" data-value="neo-angle">
+          <span class="chip-icon">⬠</span>
+          <span class="chip-label">Neo<br>Angle</span>
+        </button>
+      </div>
+
+      <div class="section-label">Dimensions</div>
+      <div class="ios-group">
+        <div class="ios-row">
+          <span class="row-label">Width</span>
+          <div class="dim-inputs">
+            <div class="dim-part">
+              <input type="number" id="width-ft" min="0" max="20"
+                     placeholder="0" inputmode="numeric" />
+              <span class="dim-unit">ft</span>
             </div>
-          </div>
-          <div class="dim-separator">×</div>
-          <div class="dim-field">
-            <label for="height-ft" class="sub-label">Height</label>
-            <div class="dim-row">
-              <div class="dim-part">
-                <input type="number" id="height-ft" min="0" max="20" placeholder="0" inputmode="numeric" />
-                <span class="dim-unit">ft</span>
-              </div>
-              <div class="dim-part">
-                <input type="number" id="height-in" min="0" max="11" placeholder="0" inputmode="numeric" />
-                <span class="dim-unit">in</span>
-              </div>
+            <div class="dim-part">
+              <input type="number" id="width-in" min="0" max="11"
+                     placeholder="0" inputmode="numeric" />
+              <span class="dim-unit">in</span>
             </div>
           </div>
         </div>
-      </div>
-
-      <!-- Glass Thickness -->
-      <div class="form-group">
-        <label>Glass Thickness</label>
-        <div class="thickness-grid" id="thickness-grid">
-          <button class="thickness-btn" data-value='1/4"'>
-            <span class="thickness-size">1/4"</span>
-            <span class="thickness-desc">6mm · Light</span>
-          </button>
-          <button class="thickness-btn active" data-value='3/8"'>
-            <span class="thickness-size">3/8"</span>
-            <span class="thickness-desc">10mm · Standard</span>
-          </button>
-          <button class="thickness-btn" data-value='1/2"'>
-            <span class="thickness-size">1/2"</span>
-            <span class="thickness-desc">12mm · Premium</span>
-          </button>
+        <div class="row-sep"></div>
+        <div class="ios-row">
+          <span class="row-label">Height</span>
+          <div class="dim-inputs">
+            <div class="dim-part">
+              <input type="number" id="height-ft" min="0" max="20"
+                     placeholder="0" inputmode="numeric" />
+              <span class="dim-unit">ft</span>
+            </div>
+            <div class="dim-part">
+              <input type="number" id="height-in" min="0" max="11"
+                     placeholder="0" inputmode="numeric" />
+              <span class="dim-unit">in</span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Notes -->
-      <div class="form-group">
-        <label for="notes">Notes <span class="optional">(optional)</span></label>
-        <textarea id="notes" rows="2" placeholder="Hardware finish, special requests..."></textarea>
+      <div class="section-label">Glass Thickness</div>
+      <div class="seg-control" id="thickness-grid">
+        <button class="seg-btn" data-value='1/4"'>
+          <span class="seg-main">1/4"</span>
+          <span class="seg-sub">Light</span>
+        </button>
+        <button class="seg-btn active" data-value='3/8"'>
+          <span class="seg-main">3/8"</span>
+          <span class="seg-sub">Standard</span>
+        </button>
+        <button class="seg-btn" data-value='1/2"'>
+          <span class="seg-main">1/2"</span>
+          <span class="seg-sub">Premium</span>
+        </button>
       </div>
 
-      <!-- Live Preview -->
-      <div class="preview-box" id="preview-box">
-        <div class="preview-row">
-          <span>Area</span>
-          <span id="preview-area">—</span>
-        </div>
-        <div class="preview-row">
-          <span>Est. Weight</span>
-          <span id="preview-weight">—</span>
-        </div>
-        <div class="preview-row price-row">
-          <span>Est. Price</span>
-          <span id="preview-price">—</span>
+      <div class="section-label">Notes</div>
+      <div class="ios-group">
+        <div class="ios-row ios-row-textarea">
+          <textarea id="notes" rows="3"
+                    placeholder="Hardware finish, special requests…"></textarea>
         </div>
       </div>
 
-      <div class="form-error" id="form-error"></div>
+      <div class="section-label">Summary</div>
+      <div class="ios-group">
+        <div class="ios-row">
+          <span class="row-label">Area</span>
+          <span class="row-value" id="preview-area">—</span>
+        </div>
+        <div class="row-sep"></div>
+        <div class="ios-row">
+          <span class="row-label">Est. Weight</span>
+          <span class="row-value" id="preview-weight">—</span>
+        </div>
+        <div class="row-sep"></div>
+        <div class="ios-row">
+          <span class="row-label row-label-strong">Est. Price</span>
+          <span class="row-value row-value-price" id="preview-price">—</span>
+        </div>
+      </div>
 
-      <button class="btn-primary" id="save-btn">Save Quote</button>
-    </section>
+      <p class="form-error" id="form-error"></p>
 
-    <!-- SAVED QUOTES -->
-    <section class="card" id="quotes-section">
-      <div class="quotes-header">
-        <h2 class="section-title">Saved Quotes</h2>
-        <span class="quote-count" id="quote-count">0</span>
+      <button class="ios-btn-primary" id="save-btn">Save Estimate</button>
+
+      <!-- Saved Estimates List -->
+      <div class="section-label-row">
+        <span class="section-label" style="margin:0 0 0 4px">Saved Estimates</span>
+        <span class="badge" id="quote-count">0</span>
       </div>
       <div id="quotes-list">
-        <p class="empty-state">No quotes saved yet. Create your first measurement above.</p>
+        <div class="ios-group">
+          <p class="empty-state">No estimates saved yet.</p>
+        </div>
       </div>
-    </section>
-  </main>
+
+      <div class="scroll-bottom-pad"></div>
+    </div>
+  </div>
+
+  <!-- ── CUSTOMERS TAB ───────────────────────────── -->
+  <div class="tab-panel" id="tab-customers">
+    <div class="scroll-area">
+      <div class="section-label">All Customers</div>
+      <div id="customers-list">
+        <div class="ios-group">
+          <p class="empty-state">No customers yet.</p>
+        </div>
+      </div>
+      <div class="scroll-bottom-pad"></div>
+    </div>
+  </div>
+
+  <!-- ── Bottom Tab Bar ─────────────────────────── -->
+  <nav class="tab-bar">
+    <button class="tab-item active" data-tab="estimates" data-title="Estimates">
+      <!-- Document icon -->
+      <svg class="tab-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M8 2h8l6 6v18a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2z"
+              stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 2v6h6" stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="9" y1="14" x2="19" y2="14" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round"/>
+        <line x1="9" y1="18" x2="19" y2="18" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round"/>
+        <line x1="9" y1="22" x2="14" y2="22" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span class="tab-label">Estimates</span>
+    </button>
+
+    <button class="tab-item" data-tab="customers" data-title="Customers">
+      <!-- Person/People icon -->
+      <svg class="tab-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <circle cx="10" cy="9" r="4" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M2 24v-1.5A5.5 5.5 0 0110 17h0a5.5 5.5 0 015.5 5.5V24"
+              stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M19 11a3.5 3.5 0 010 7" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M23 24v-1a4.5 4.5 0 00-3-4.24"
+              stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="tab-label">Customers</span>
+    </button>
+  </nav>
 
   <script src="app.js"></script>
 </body>
